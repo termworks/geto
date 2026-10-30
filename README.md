@@ -34,27 +34,27 @@ headers. The flake's dev shell (`nix develop`) provides all of them.
 ### Nix binary cache
 
 Each package and architecture uses one stable pin, such as
-`geto-x86_64-linux`, with `--keep-revisions 5`. The five newest pin revisions
-are protected from cache cleanup; each binary retains its actual package version.
-Older revisions become eligible for garbage collection and may need rebuilding.
+`geto-x86_64-linux`, listed at <https://cache.bresilla.com/-/pins>. The pinned
+build is protected from cache cleanup; each binary retains its actual package
+version. Builds that are no longer pinned are removed and may need rebuilding.
 
 Tagged releases are cached for `x86_64-linux` and `aarch64-linux`:
 
 ```sh
-cachix use termworks
 nix build --accept-flake-config github:termworks/geto/v0.5.1
 nix run --accept-flake-config github:termworks/geto/v0.5.1 -- --help
 ```
 
-The public cache is `https://termworks.cachix.org`, with signing key
-`termworks.cachix.org-1:Ty7sSVALfD5ajbcWBIdaNHcaEx3fEmVrOo+rSzy0mvE=`.
+The public cache is `https://cache.bresilla.com/bresilla`, with signing key
+`bresilla:zsecaZYIrjCJQS4AuGPmEVU5PRkiMmB/Mds3KaCzTvE=`.
 Only pushed `v*` tags publish to this cache. Use a release tag for cached builds;
 branch revisions may need compilation. Local checks are `make nix-build` and
 `make nix-check`.
 
 From another flake, use `inputs.geto.url = "github:termworks/geto/v0.5.1"`
 and `geto.packages.${system}.default`. Enable the cache on the consuming machine
-with `cachix use termworks`; dependency flakes do not apply their `nixConfig`
+by adding `extra-substituters` and `extra-trusted-public-keys` with the values
+above to `/etc/nix/nix.conf`; dependency flakes do not apply their `nixConfig`
 automatically. Existing NixOS and Home Manager modules remain available.
 
 > **Linux only.** The D rewrite builds on
