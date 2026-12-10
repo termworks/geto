@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.2] - 2026-12-10
+
+### <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Add .cast.lua build config
+- Publish to cache.bresilla.com
+- Retain five package revisions
+- Retain only latest binaries
+
 ## [0.5.1] - 2026-10-04
 
 ### <!-- 7 -->⚙️ Miscellaneous Tasks
