@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.3] - 2026-12-10
+
+### <!-- 1 -->🐛 Bug Fixes
+
+- Only the linux systems it supports
+
+### <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Sync main and remove .muros.lua
+- Build and pin v* releases
+- Build each push to main
+- Build releases, drop github nix-cache
+- Retain five package revisions
+- Retain only latest binaries
+- Merge develop
+
 ## [0.5.2] - 2026-12-10
 
 ### <!-- 7 -->⚙️ Miscellaneous Tasks
